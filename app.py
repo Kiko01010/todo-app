@@ -6,4 +6,5 @@ def add(task):
 
 add("Սովորել git")
 add("Սովորել Python")
+add("Սովորել Docker")
 print(tasks)
