@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding-top: 50px; }
+        .box { background: white; padding: 30px; border-radius: 12px; width: 400px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { margin-top: 0; color: #333; }
+        form { display: flex; gap: 8px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+        button { padding: 10px 16px; background: #4CAF50; color: white; border: none; border-radius: 6px; cursor: pointer; }
+        ul { list-style: none; padding: 0; }
+        li { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }
+        a { color: #e53935; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>📝 Իմ To-Do</h1>
+        <form action="/add" method="POST">
+            <input name="task" placeholder="Նոր task...">
+            <button>Ավելացնել</button>
+        </form>
+        <ul>
+            {% for t in tasks %}
+            <li>{{ t }} <a href="/delete/{{ loop.index0 }}">✖</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
